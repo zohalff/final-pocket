@@ -1,0 +1,224 @@
+/* css/styles.css
+   "Saturn's Greed" — cleaned, compact, dark theme
+   Only styling file — do not change other files.
+   Put this file at: css/styles.css (relative to your HTML)
+*/
+
+/* ------------------------
+   Theme variables
+   ------------------------ */
+:root{
+  --bg: #07080a;           /* page background */
+  --panel: #0f1720;        /* panels and nav */
+  --card: #0b1220;         /* cards */
+  --fg: #e7f1fb;           /* main text */
+  --muted: #98a6b0;        /* secondary text */
+  --accent: #66d9a6;       /* Saturn's Greed green */
+  --accent-2: #7c5cff;     /* violet highlight */
+  --glass: rgba(255,255,255,0.02);
+  --border: rgba(255,255,255,0.04);
+  --radius: 10px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.6);
+  --max-width: 1200px;
+  --ease: 180ms ease;
+  --ui-gutter: 1rem;
+}
+
+/* ------------------------
+   Reset & base
+   ------------------------ */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  background: linear-gradient(180deg,var(--bg), #09090b);
+  color:var(--fg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Vazir", sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* subtle Saturn decal behind content */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image: url('https://cdn.jsdelivr.net/gh/astrolink/images/saturn-bg.png');
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:36%;
+  opacity:0.06;
+  pointer-events:none;
+  z-index:-1;
+}
+@media (max-width:768px){ body::before{ background-size:70%; opacity:0.04; } }
+
+/* ------------------------
+   Layout containers
+   ------------------------ */
+.container, .container-fluid{
+  max-width:var(--max-width);
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:var(--ui-gutter);
+  padding-right:var(--ui-gutter);
+}
+
+/* ------------------------
+   Core UI surfaces
+   ------------------------ */
+.pc-card, .card, .panel {
+  background: linear-gradient(180deg,var(--card), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+
+/* keep bootstrap modals themed */
+.pc-modal { background: linear-gradient(180deg,var(--card), var(--panel)); color:var(--fg); border:none; }
+
+/* ------------------------
+   Navbar
+   ------------------------ */
+.pc-navbar{
+  background: linear-gradient(180deg, rgba(6,8,10,0.78), rgba(10,12,16,0.65));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.navbar-brand{ font-weight:600; color:var(--fg) !important; }
+.nav-link{ color:var(--muted) !important; transition: color var(--ease); }
+.nav-link.active, .nav-link:hover{ color:var(--fg) !important; }
+
+/* ------------------------
+   Typography helpers
+   ------------------------ */
+.hint{ color:var(--muted); font-size:.98rem; }
+.small-muted{ color:var(--muted); font-size:.88rem; }
+
+/* ------------------------
+   Lesson / quiz lists
+   ------------------------ */
+.lesson-list .list-group-item {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.03);
+  color: var(--fg);
+  margin-bottom: .5rem;
+  cursor: pointer;
+  padding: .65rem .75rem;
+  border-radius: 8px;
+  transition: transform var(--ease), box-shadow var(--ease), background var(--ease);
+}
+.lesson-list .list-group-item:hover,
+.lesson-list .list-group-item.active{
+  transform: translateX(-6px);
+  box-shadow: 0 10px 30px rgba(102,217,166,0.08);
+  background: linear-gradient(90deg, rgba(102,217,166,0.06), rgba(124,92,255,0.02));
+}
+
+/* ------------------------
+   Chat
+   ------------------------ */
+.chat-box{
+  background: var(--glass);
+  border:1px solid var(--border);
+  padding:.5rem;
+  border-radius:8px;
+  min-height:160px;
+  max-height:380px;
+  overflow:auto;
+}
+.chat-msg{
+  background: rgba(255,255,255,0.02);
+  padding:.6rem .8rem;
+  margin-bottom:.5rem;
+  border-radius:8px;
+  font-size:.95rem;
+}
+.chat-msg strong{ color:var(--fg); }
+
+/* ------------------------
+   Media / iframe
+   ------------------------ */
+.ratio iframe, iframe {
+  width:100%;
+  height:100%;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#000;
+}
+
+/* ------------------------
+   Quiz card
+   ------------------------ */
+.question-card{
+  background: rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.03);
+  padding:12px;
+  margin-bottom:10px;
+  border-radius:8px;
+}
+
+/* ------------------------
+   Buttons
+   ------------------------ */
+.btn-primary{
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border:none;
+  color:#021012;
+  box-shadow: 0 6px 18px rgba(124,92,255,0.08);
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 28px rgba(124,92,255,0.12); }
+.btn-outline-light{ color:var(--fg); border-color: rgba(255,255,255,0.06); }
+
+/* ------------------------
+   Backend panel (small, optional)
+   ------------------------ */
+.backend-panel{
+  background: linear-gradient(180deg, rgba(124,92,255,0.04), rgba(102,217,166,0.02));
+  border:1px dashed rgba(255,255,255,0.03);
+  padding:.5rem .75rem;
+  border-radius:8px;
+  display:inline-flex;
+  gap:.5rem;
+  align-items:center;
+  font-size:.92rem;
+}
+.backend-badge{
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color:#021012;
+  padding:.2rem .5rem;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.78rem;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+}
+
+/* ------------------------
+   Footer & helpers
+   ------------------------ */
+.site-footer{
+  border-top:1px solid rgba(255,255,255,0.03);
+  padding:1rem 0;
+  color:var(--muted);
+  font-size:.9rem;
+  text-align:center;
+}
+.visually-hidden{ position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; padding:0; margin:-1px; }
+.gap-2{ gap:.5rem; }
+
+/* ------------------------
+   Responsive tweaks
+   ------------------------ */
+@media (max-width:767px){
+  .lesson-list .list-group-item{ min-width:150px; display:inline-block; white-space:nowrap; }
+  .ratio{ height:200px; }
+  .pc-card{ padding:.8rem; }
+  .navbar .container{ padding-left:.5rem; padding-right:.5rem; }
+  .container, .container-fluid{ padding-left:.5rem; padding-right:.5rem; }
+}
+
+/* End of stylesheet */
